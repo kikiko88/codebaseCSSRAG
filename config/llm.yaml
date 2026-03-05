@@ -1,0 +1,34 @@
+# config/llm.yaml - LLM 설정
+
+llm:
+  provider: "ollama"  # ollama, anthropic, openai
+
+  ollama:
+    base_url: "http://localhost:11434"
+    model: "gemma3:12b"
+    options:
+      temperature: 0.3
+      num_ctx: 8192
+      num_predict: 4096
+
+  lmstudio:
+    base_url: "http://localhost:1234/v1"
+    model: "gemma-2-9b-it"  # Load model manually in LM Studio or specify here
+    api_key: "lm-studio"    # Usually not required, but good practice
+    options:
+      temperature: 0.7
+      max_tokens: 4096
+
+  # Embedding 설정 (HuggingFace Local)
+  embedding:
+    provider: "huggingface"
+    model: "Snowflake/snowflake-arctic-embed-l-v2.0"
+    device: "cuda"
+    options:
+      fp16: true
+      batch_size: 64
+
+  # 요청 제한
+  rate_limit:
+    requests_per_minute: 30
+    timeout_seconds: 120

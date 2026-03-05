@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CBLA - CodeBase Log Analyzer</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>CBLA</h1>
+            <p class="subtitle">CodeBase Log Analyzer - 소스코드 기반 로그 분석 시스템</p>
+            
+            <!-- LLM 큐 상태 표시 -->
+            <div id="llmQueueStatus" class="llm-status" style="margin: 15px 0; padding: 10px; border-radius: 8px; text-align: center; font-weight: bold;">
+                <span id="statusIcon">🟢</span>
+                <span id="statusText">LLM 상태 확인 중...</span>
+            </div>
+            
+            <div style="margin-top: 10px; display:flex; align-items:center; justify-content: space-between; gap: 15px;">
+                <div style="display:flex; align-items:center; gap: 10px;">
+                    <label for="projectSelect" style="color:#333; font-weight:bold;">프로젝트 선택:</label>
+                    <select id="projectSelect" onchange="changeProject()" style="padding: 5px; border-radius: 4px; border: 1px solid #ccc; width: 250px;">
+                        <option value="" disabled selected>[ 전체 ]</option>
+                    </select>
+                </div>
+                <div style="display:flex; gap: 15px;">
+                    <a href="#" onclick="checkPassword()" class="nav-link">프로젝트 관리 →</a>
+                    <a href="/docs" target="_blank" class="nav-link">API 문서 →</a>
+                </div>
+            </div>
+            <style>
+                .nav-link { color: #555; text-decoration: none; font-weight: bold; }
+                .nav-link:hover { color: #2196F3; text-decoration: underline; }
+                
+                /* LLM 상태 스타일 */
+                .llm-status {
+                    transition: all 0.3s ease;
+                    font-size: 14px;
+                }
+                .llm-status.available {
+                    background-color: #d4edda;
+                    border: 2px solid #28a745;
+                    color: #155724;
+                }
+                .llm-status.busy {
+                    background-color: #fff3cd;
+                    border: 2px solid #ffc107;
+                    color: #856404;
+                }
+                .llm-status.error {
+                    background-color: #f8d7da;
+                    border: 2px solid #dc3545;
+                    color: #721c24;
+                }
+                
+                /* Modal styles for index.html */
+                .modal { display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.4); }
+                .modal.show { display: flex; justify-content: center; align-items: center; }
+                .modal-content { background: white; padding: 20px; border-radius: 8px; width: 350px; text-align: center; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+                .modal-content input { width: 100%; padding: 10px; margin: 15px 0; border: 1px solid #ddd; border-radius: 4px; }
+            </style>
+        </header>
+
+        <main>
+            <section class="input-section">
+                <h2>로그 입력</h2>
+                <textarea
+                    id="logInput"
+                    placeholder="분석할 에러 로그를 입력하세요...
+
+예시:
+2026-01-23 18:16:42 [ERROR] Peon.Interpreter - Null에 []를 적용할 수 없습니다
+   at Peon.Interpreter.Squeeze()
+   at Peon.Tools.Browser2Tool.GetText()"
+                    rows="12"
+                ></textarea>
+                <div class="button-group">
+                    <button id="analyzeBtn" onclick="analyzeLog()">분석하기</button>
+                    <button id="clearBtn" onclick="clearInput()" class="secondary">지우기</button>
+                </div>
+            </section>
+
+            <section class="result-section" id="resultSection" style="display: none;">
+                <div class="result-header" style="display: flex; justify-content: space-between; align-items: start;">
+                    <div>
+                        <h2>분석 결과</h2>
+                        <div class="result-meta" id="resultMeta"></div>
+                    </div>
+                    <button id="downloadBtn" onclick="downloadResult()" class="secondary" style="padding: 5px 10px; font-size: 0.9em;">📥 결과 다운로드</button>
+                </div>
+
+                <div class="similar-cases" id="similarCases" style="display: none;">
+                    <h3>유사 과거 케이스</h3>
+                    <div id="similarCasesList"></div>
+                </div>
+
+                <div class="analysis-content" id="analysisContent"></div>
+
+                <div class="feedback-section">
+                    <h3>피드백</h3>
+                    <div class="feedback-buttons">
+                        <label>이 분석이 도움이 되었나요?</label>
+                        <div>
+                            <button onclick="submitFeedback(true, 5)" class="feedback-btn good">👍 해결됨</button>
+                            <button onclick="submitFeedback(true, 3)" class="feedback-btn neutral">😐 부분적 도움</button>
+                            <button onclick="submitFeedback(false, 1)" class="feedback-btn bad">👎 도움 안됨</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="loading" id="loadingSection" style="display: none;">
+                <div class="spinner"></div>
+                <p>분석 중...</p>
+            </section>
+
+            <section class="error-section" id="errorSection" style="display: none;">
+                <h2>오류</h2>
+                <p id="errorMessage"></p>
+            </section>
+        </main>
+
+        <footer>
+            <p>CBLA v1.0 | 내부망 전용</p>
+            <a href="/docs" target="_blank">API 문서</a>
+        </footer>
+    </div>
+
+    <!-- Password Modal -->
+    <div id="passwordModal" class="modal">
+        <div class="modal-content">
+            <h3>비밀번호 확인</h3>
+            <p>관리자 비밀번호를 입력하세요.</p>
+            <input type="password" id="adminPassword" placeholder="Password" onkeydown="if(event.key==='Enter') verifyPassword()">
+            <div style="display:flex; justify-content:center; gap:10px;">
+                <button class="secondary" onclick="closePasswordModal()">취소</button>
+                <button onclick="verifyPassword()" id="pwSubmitBtn" style="background:#2563eb; color:white;">확인</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>

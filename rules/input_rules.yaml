@@ -1,0 +1,24 @@
+# rules/input_rules.yaml - 입력 검증 룰
+
+input_validation:
+  # 길이 제한
+  max_length: 50000
+  min_length: 10
+
+  # 필수 패턴 (로그 형식) - 날짜 형식 포함 권장
+  required_patterns: []
+    # - "\\d{4}-\\d{2}-\\d{2}"
+
+  # 금지 패턴
+  blocked_patterns:
+    - "password\\s*[:=]\\s*[^\\s]+"
+    - "secret\\s*[:=]\\s*[^\\s]+"
+    - "api[_-]?key\\s*[:=]\\s*[^\\s]+"
+    - "bearer\\s+[a-zA-Z0-9\\-_.]+"
+
+  # 민감정보 마스킹
+  masking_patterns:
+    - pattern: "\\b(?!192\\.168\\.)(?!10\\.)(?!172\\.(?:1[6-9]|2[0-9]|3[01])\\.)\\d{1,3}\\.\\d{1,3}\\.\\d{1,3}\\.\\d{1,3}\\b"
+      replacement: "[IP_MASKED]"
+    - pattern: "[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}"
+      replacement: "[EMAIL_MASKED]"

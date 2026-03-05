@@ -1,0 +1,39 @@
+{
+  "modules": {
+    "Peon.Interpreter": {
+      "description": "스크립트 해석 및 실행 엔진",
+      "related_files": ["Peon/**/*.cs"],
+      "common_errors": ["NullReference", "KeyNotFound", "TypeMismatch"]
+    },
+    "Peon.Tools": {
+      "description": "각종 도구 및 유틸리티",
+      "related_files": ["Peon/Tools/**/*.cs"],
+      "common_errors": ["ToolNotFound", "InvalidParameter"]
+    },
+    "Browser2Tool": {
+      "description": "웹 브라우저 자동화 도구",
+      "related_files": ["**/Browser2*.cs", "**/WebDriver*.cs"],
+      "common_errors": ["BrowserNotFound", "ElementNotFound", "Timeout"]
+    },
+    "OutlookTool": {
+      "description": "Outlook 메일 자동화 도구",
+      "related_files": ["**/Outlook*.cs", "**/Mail*.cs"],
+      "common_errors": ["RPC", "MailNotFound", "AttachmentError"]
+    },
+    "ExcelTool": {
+      "description": "Excel 자동화 도구",
+      "related_files": ["**/Excel*.cs"],
+      "common_errors": ["RPC", "CellNotFound", "FormulaError"]
+    },
+    "WxWorkBot": {
+      "description": "WorkBot 메인 애플리케이션",
+      "related_files": ["WxWorkBot/**/*.cs"],
+      "common_errors": ["Initialization", "Configuration"]
+    },
+    "JobDispatcher": {
+      "description": "작업 스케줄링 및 디스패치",
+      "related_files": ["**/JobDispatcher*.cs", "**/Scheduler*.cs"],
+      "common_errors": ["JobNotFound", "ScheduleConflict"]
+    }
+  }
+}

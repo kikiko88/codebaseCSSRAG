@@ -1,0 +1,71 @@
+# config/config.yaml - 메인 설정
+
+# 서버 설정
+server:
+  host: "0.0.0.0"
+  port: 8088
+  debug: false
+
+# 코드 소스 설정
+code_source:
+  type_code: 1  # 0: Git 자동, 1: 로컬 수동
+
+  git:
+    repository: "https://github.com/EDEN-TNS/WorkBot.git"
+    branch: "master"
+    local_path: "./workspace/workbot"
+    sync_interval: 3600
+    auth:
+      type: "none"  # none, token, ssh
+      token_env: "GIT_TOKEN"
+
+  local:
+    source_path: "D:\\EDENTNS\\1. Workbot\\2. Source\\WorkBot"
+    watch_changes: false
+
+# RAG 설정 (듀얼 RAG)
+rag:
+  vector_db: "qdrant"
+  db_path: "./storage/vectordb"
+  chunk_size: 1000
+  chunk_overlap: 200
+
+  # Code RAG 설정
+  code_rag:
+    collection_name: "workbot_codebase"
+    include_patterns:
+      - "**/*.cs"
+      - "**/*.md"
+    exclude_patterns:
+      - "**/bin/**"
+      - "**/obj/**"
+      - "**/packages/**"
+      - "**/.git/**"
+
+  # History RAG 설정
+  history_rag:
+    enabled: true
+    collection_name: "workbot_analysis_history"
+    search:
+      similarity_threshold: 0.8
+      max_results: 3
+      include_resolved_only: false
+    storage:
+      save_input: true
+      save_output: true
+      save_pair: true
+    cleanup:
+      max_age_days: 365
+      max_records: 10000
+      cleanup_interval: 86400
+
+# 데이터베이스
+database:
+  path: "./storage/cbla.db"
+
+# 로깅
+logging:
+  level: "INFO"
+  file: "./logs/cbla.log"
+  max_size: "10MB"
+  backup_count: 5

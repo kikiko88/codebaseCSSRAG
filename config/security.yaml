@@ -1,0 +1,20 @@
+# config/security.yaml - 보안 설정
+
+network:
+  # 허용 IP 대역
+  allowed_ip_ranges:
+    - "192.168.0.0/16"
+    - "10.0.0.0/8"
+    - "127.0.0.1"
+    - "::1"
+
+  # 차단 시 응답
+  blocked_response:
+    status: 403
+    message: "Access denied. Internal network only."
+
+# 인증 (선택적)
+authentication:
+  enabled: false
+  type: "basic"  # basic, token
+  users: []

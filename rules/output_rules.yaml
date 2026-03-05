@@ -1,0 +1,19 @@
+# rules/output_rules.yaml - 출력 검증 룰
+
+output_validation:
+  # 필수 섹션 검증
+  required_sections:
+    - "타임라인 분석"
+    - "에러 분석"
+    - "확인 필요 항목"
+
+  # 금지 내용
+  blocked_content:
+    - "password"
+    - "secret"
+    - "api_key"
+    - "credential"
+    - "private_key"
+
+  # 응답 길이 제한
+  max_length: 15000

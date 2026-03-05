@@ -1,0 +1,112 @@
+{
+  "patterns": [
+    {
+      "id": "null_reference",
+      "message_pattern": "Null에 \\[\\]를 적용할 수 없습니다",
+      "category": "NullReference",
+      "module": "Peon.Interpreter",
+      "severity": "error",
+      "description": "변수가 null인 상태에서 인덱서 접근 시도",
+      "common_causes": [
+        "웹 데이터 추출 실패로 인한 null 반환",
+        "API 응답이 예상과 다른 경우",
+        "변수 초기화 누락"
+      ],
+      "suggested_checks": [
+        "해당 변수의 데이터 소스 확인",
+        "웹 페이지 구조 변경 여부 확인",
+        "null 체크 로직 존재 여부 확인"
+      ]
+    },
+    {
+      "id": "key_not_found",
+      "message_pattern": "Map에 key가 없습니다",
+      "category": "KeyNotFound",
+      "module": "Peon.Interpreter",
+      "severity": "error",
+      "description": "Dictionary/Map에서 존재하지 않는 키 접근",
+      "common_causes": [
+        "키 이름 오타",
+        "동적으로 생성되어야 할 키가 누락",
+        "데이터 구조 변경"
+      ],
+      "suggested_checks": [
+        "사용 가능한 키 목록 확인",
+        "키 생성 로직 확인",
+        "대소문자 구분 확인"
+      ]
+    },
+    {
+      "id": "rpc_server_unavailable",
+      "message_pattern": "RPC 서버를 사용할 수 없습니다",
+      "category": "RPC",
+      "module": "Office Interop",
+      "severity": "error",
+      "description": "Office 애플리케이션과의 RPC 통신 실패",
+      "common_causes": [
+        "Office 프로그램이 응답하지 않음",
+        "Office 프로세스 비정상 종료",
+        "권한 문제"
+      ],
+      "suggested_checks": [
+        "Office 프로세스 상태 확인",
+        "작업 관리자에서 좀비 프로세스 확인",
+        "사용자 권한 확인"
+      ]
+    },
+    {
+      "id": "browser_not_found",
+      "message_pattern": "브라우저를 찾을 수 없습니다",
+      "category": "Browser",
+      "module": "Browser2Tool",
+      "severity": "error",
+      "description": "자동화 대상 브라우저 인스턴스를 찾지 못함",
+      "common_causes": [
+        "브라우저가 종료됨",
+        "브라우저 핸들 유실",
+        "다른 프로세스에 의해 브라우저 종료"
+      ],
+      "suggested_checks": [
+        "브라우저 프로세스 상태 확인",
+        "브라우저 연결 설정 확인",
+        "타임아웃 설정 확인"
+      ]
+    },
+    {
+      "id": "element_not_found",
+      "message_pattern": "Element|요소.*찾을 수 없|not found",
+      "category": "ElementNotFound",
+      "module": "Browser2Tool",
+      "severity": "error",
+      "description": "웹 페이지에서 대상 요소를 찾지 못함",
+      "common_causes": [
+        "페이지 로딩 미완료",
+        "웹 페이지 구조 변경",
+        "동적 요소 렌더링 지연"
+      ],
+      "suggested_checks": [
+        "대기 시간 충분한지 확인",
+        "선택자(Selector) 유효성 확인",
+        "웹 페이지 구조 변경 여부 확인"
+      ]
+    },
+    {
+      "id": "timeout",
+      "message_pattern": "timeout|시간 초과|Timeout",
+      "category": "Timeout",
+      "module": "General",
+      "severity": "warning",
+      "description": "작업 수행 시간 초과",
+      "common_causes": [
+        "네트워크 지연",
+        "대상 시스템 응답 지연",
+        "과도한 데이터 처리"
+      ],
+      "suggested_checks": [
+        "네트워크 상태 확인",
+        "대상 시스템 상태 확인",
+        "타임아웃 설정값 확인"
+      ]
+    }
+  ]
+}
